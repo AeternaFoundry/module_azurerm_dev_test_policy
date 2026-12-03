@@ -28,6 +28,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.dev_test_policies : (
+        contains(["GalleryImage", "LabPremiumVmCount", "LabTargetCost", "LabVmCount", "LabVmSize", "UserOwnedLabPremiumVmCount", "UserOwnedLabVmCount", "UserOwnedLabVmCountInSubnet"], v.name)
+      )
+    ])
+    error_message = "must be one of: GalleryImage, LabPremiumVmCount, LabTargetCost, LabVmCount, LabVmSize, UserOwnedLabPremiumVmCount, UserOwnedLabVmCount, UserOwnedLabVmCountInSubnet"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.dev_test_policies : (
+        can(regex("^[A-Za-z0-9_-]+$", v.lab_name))
+      )
+    ])
+    error_message = "Lab Name can only include alphanumeric characters, underscores, hyphens."
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.dev_test_policies : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -52,10 +68,26 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.dev_test_policies : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.dev_test_policies : (
         length(v.threshold) > 0
       )
     ])
     error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.dev_test_policies : (
+        contains(["AllowedValuesPolicy", "MaxValuePolicy"], v.evaluator_type)
+      )
+    ])
+    error_message = "must be one of: AllowedValuesPolicy, MaxValuePolicy"
   }
   validation {
     condition = alltrue([
@@ -65,6 +97,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
