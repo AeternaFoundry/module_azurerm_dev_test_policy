@@ -42,7 +42,7 @@ EOT
         contains(["GalleryImage", "LabPremiumVmCount", "LabTargetCost", "LabVmCount", "LabVmSize", "UserOwnedLabPremiumVmCount", "UserOwnedLabVmCount", "UserOwnedLabVmCountInSubnet"], v.name)
       )
     ])
-    error_message = "must be one of: GalleryImage, LabPremiumVmCount, LabTargetCost, LabVmCount, LabVmSize, UserOwnedLabPremiumVmCount, UserOwnedLabVmCount, UserOwnedLabVmCountInSubnet"
+    error_message = "must be one of: \"GalleryImage\", \"LabPremiumVmCount\", \"LabTargetCost\", \"LabVmCount\", \"LabVmSize\", \"UserOwnedLabPremiumVmCount\", \"UserOwnedLabVmCount\", \"UserOwnedLabVmCountInSubnet\""
   }
   validation {
     condition = alltrue([
@@ -98,7 +98,7 @@ EOT
         contains(["AllowedValuesPolicy", "MaxValuePolicy"], v.evaluator_type)
       )
     ])
-    error_message = "must be one of: AllowedValuesPolicy, MaxValuePolicy"
+    error_message = "must be one of: \"AllowedValuesPolicy\", \"MaxValuePolicy\""
   }
   validation {
     condition = alltrue([
